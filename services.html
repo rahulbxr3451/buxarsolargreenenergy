@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url(solar.jpg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      nav {
+        color: black;
+        box-shadow: rgba(0, 0, 0, 0.1);
+      }
+      nav ul {
+        display: 100%;
+        background-color: rgba(202, 175, 175, 0.356);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: flex-end;
+        list-style: none;
+        align-items: center;
+      }
+      nav li {
+        height: 30px;
+      }
+      nav a {
+        text-decoration: none;
+        margin: 10px;
+        color: black;
+        font-style: italic;
+        font-weight: bold;
+        font-size: 17px;
+      }
+      nav li:first-child {
+        margin-right: auto;
+      }
+
+      nav a:hover {
+        color: rgb(58, 230, 23);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 250px;
+        z-index: 999;
+        background-color: rgba(255, 255, 255, 0.219);
+        backdrop-filter: blur(10px);
+        box-shadow: -10px 0 10px rgba(0, 0, 0, 0.1);
+        display: none;
+        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+
+      @media (max-width: 800px) {
+        .hideonmobile {
+          display: none;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .sidebar {
+          width: 100%;
+        }
+      }
+
+      .container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .divbox {
+        background-color: rgba(255, 255, 255, 0.11);
+        backdrop-filter: blur(5px);
+        border: 1px solid black;
+        width: 300px;
+        flex: 0 0 0 auto;
+        height: 250px;
+        margin: 10px;
+        border-radius: 10px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /*
+      #A {
+        background-color: rgba(231, 77, 77, 0.459);
+        color: none;
+      }
+      #B {
+        background-color: rgb(212, 124, 52);
+        color: aqua;
+      }
+      #C {
+        background-color: rgb(72, 192, 72);
+        color: rgb(63, 218, 42);
+      }*/
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul class="sidebar">
+        <li>
+          <a href="#" onclick="hideSidebar(); " aria-label="Close sidebar">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#1f1f1f"
+            >
+              <path
+                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+              />
+            </svg>
+          </a>
+        </li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="">Location</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="registration.html">Registration</a></li>
+        <li><a href="">Product</a></li>
+        <li><a href="">Contact us </a></li>
+      </ul>
+      <ul>
+        <li class="hideonmobile"><a href="">Buxar Solar Green Energy</a></li>
+        <li class="hideonmobile"><a href="index.html">Home</a></li>
+        <li class="hideonmobile"><a href="">Location</a></li>
+        <li class="hideonmobile"><a href="services.html">Services</a></li>
+        <li class="hideonmobile">
+          <a href="registration.html">Registration</a>
+        </li>
+
+        <li class="hideonmobile"><a href="">Product</a></li>
+        <li class="hideonmobile"><a href="">Contact us </a></li>
+        <li>
+          <a href="#" onclick="showSidebar();" aria-label="Open sidebar">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="24px"
+              viewBox="0 -960 960 960"
+              width="24px"
+              fill="#1f1f1f"
+            >
+              <path
+                d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+              />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <div class="divbox" id="A"></div>
+      <div class="divbox" id="B"></div>
+      <div class="divbox" id="C"></div>
+    </div>
+    <script>
+      function showSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        sidebar.style.display = "flex";
+      }
+
+      function hideSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        sidebar.style.display = "none"; // hide the sidebar
+      }
+    </script>
+  </body>
+</html>
